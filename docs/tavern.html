@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>酒馆经营推演｜深水城手记</title><link rel="stylesheet" href="tools.css"><nav><a href="index.html">✧ 深水城手记</a><div class="tools"><a href="map.html">深水城地图</a><a href="magic.html">魔法物品</a><a href="tavern.html" class="on">经营推演</a></div></nav><main><header><small>WATERDEEP　 /　TAVERN</small><h1>酒馆经营推演</h1></header><div class=grid><div id=form>
+<section class=box><h2>01　账期与投资</h2><div class=row>
+<select id=cycle><option value=7>本团 · 七天</option><option value=10>指南 · 十天</option></select>
+<label>期初 gp <input type=number id=cash step=any value=381.5></label>
+<label>评估分 <input type=number id=score min=1 value=8></label><strong id=quality></strong>
+<label>常驻加值 <input type=number id=base value=12></label>
+<label>本期修正 <input type=number id=mod value=0></label></div>
+<p class=muted>初值来自上次报账，常驻 +12 未含新增跑团日 +10。请核对后调整。欠付上期亏损时，将欠款额作为负修正。</p>
+<div class=row><label><input type=checkbox id=m> 预防维护 10</label><label><input type=checkbox id=i> 保险 10</label><label><input type=checkbox id=g> 额外安保 20</label><label><input type=checkbox id=s> 额外服务 10（+10）</label></div></section>
+<details><summary>设施与评估 · 选择已有档次，查看升级差价</summary>每次安装或升级需 10 天，同时只施工一项。此处为试算，购置费另录入支出。食品库最高档原表写 100，低于中档，请 DM 确认。<div class=scroll><table><thead><tr><th>设施<th>前置<th>档次 · gp / 分<th>下档差价<th>解锁<tbody id=fac></table></div><div id=rating></div><button id=use>采用评估分</button> <label><input type=checkbox id=strict> 限制活动前置</label></details>
+<section class=box><h2>02　安排团队活动</h2><div class=row><select id=choice></select><button id=add>＋ 安排</button><span id=left></span></div><div class=note id=preview></div><div id=activities></div>
+<details><summary>已到期的酿酒与蒸馏批次</summary>酿制 40 天后结算，同类同时最多 5 批。每批分别查骰，将结果计入下方其他收支。<div id=mature></div></details>
+<label>活动及自订检定修正 <input type=number id=custom value=0></label>
+<p class=muted>按指南整队排期。自订联名、消耗稀有食材、并行活动或特殊表给出的检定变化在此补录。活动附表中的奖励和罚金请填其他收支。</p></section>
+<section class=box><h2>03　酒馆事件</h2><div class=row><label>d100 <input type=number id=event min=1 max=100></label><button data-roll=event>掷骰</button><label id=acceptBox><input type=checkbox id=accept> 接受提议</label></div><div id=eventText class=note></div>
+<div id=repairBox><span id=repairExpr></span> <input type=number id=repair min=0 placeholder="骰子和"><button id=rollRepair>掷费用骰</button></div>
+<select id=when><option value=next>本团 · 加减值留至下期</option><option value=now>指南 · 作用本期检定</option></select></section>
+<section class=box><h2>04　生意结果</h2><div class=row><label>d100 <input type=number id=biz min=1 max=100></label><button data-roll=biz>掷骰</button></div><output id=expr></output><div id=profitBox><label>收益或亏损骰合计 <input type=number id=profit min=1></label> <button id=rollProfit>掷金额骰</button></div><p class=muted>按原表，80 仍为 1d6，131 以上为 7d10。若采用现场裁定，直接覆写经营额。</p><label>覆写经营额（亏损为负） <input type=number id=override placeholder="可选"></label></section>
+<section class=box><h2>05　结清本期</h2><div id=smuggle></div><div class=row><label>其他收入 <input type=number id=income value=0 min=0></label><label>其他支出 <input type=number id=cost value=0 min=0></label></div><p class=muted>含活动表收支、雇工、场租、装修与 DM 裁定。常规开销已含在生意表内。</p><textarea id=memo placeholder="记录本期事件、未到期批次和持续效果"></textarea></section>
+</div><div id=sum class=box><small>LIVE LEDGER　 /　实时结算</small><div id=total></div><button id=closeWeek class=primary>记账并进入下期</button> <button id=reset>重置本期</button><p class=muted>草稿和历史仅保存在此浏览器。持续修正需手动更新常驻值。</p><details><summary>往期记录</summary><div id=history></div></details><small>杜尔南的酒馆经营指南 · 第一部分</small></div></div>
+</main><script src="base.js"></script><script src="rules.js"></script><script src="tavern.js"></script></html>
